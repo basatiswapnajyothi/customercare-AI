@@ -1,0 +1,1091 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConsumerCare AI | Help Center</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #173b70;
+}
+
+header {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #3478e5;
+}
+
+select, input, textarea {
+    padding: 12px;
+    border: 1px solid #dce5f2;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.language {
+    width: 170px;
+}
+
+.container {
+    display: flex;
+    min-height: 90vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 25px 15px;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    background: white;
+    color: #173b70;
+    border: none;
+    padding: 14px;
+    text-align: left;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.sidebar button:hover {
+    background: #eaf2ff;
+}
+
+main {
+    flex: 1;
+    padding: 30px;
+    max-width: 1200px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #173b70, #3478e5);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #e3edff;
+    font-size: 17px;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+}
+
+.primary {
+    background: #3478e5;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.primary:hover {
+    background: #173b70;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid #dce5f2;
+    margin-bottom: 15px;
+}
+
+.topic {
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+    min-height: 100px;
+}
+
+.topic:hover {
+    background: #eaf2ff;
+    border-color: #3478e5;
+}
+
+.topic .emoji {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 20px;
+    background: #eaf2ff;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    color: #8090a5;
+    padding: 25px;
+}
+
+@media(max-width: 800px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+}
+
+@media(max-width: 450px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛍️ ConsumerCare <span>AI</span></div>
+
+    <div style="width:170px">
+        <select id="language" class="language" onchange="changeLanguage()">
+            <option value="English">English</option>
+            <option value="Telugu">తెలుగు</option>
+            <option value="Hindi">हिंदी</option>
+        </select>
+    </div>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+
+    <h3 data-i18n="helpCenter">Help Center</h3>
+
+    <button onclick="showPage('home')" data-i18n="home">🏠 Home</button>
+    <button onclick="showPage('track')" data-i18n="track">🚚 Track Your Package</button>
+    <button onclick="showPage('shipping')" data-i18n="shipping">⚡ Shipping Speed & Charges</button>
+    <button onclick="showPage('returns')" data-i18n="returns">↩️ Returns & Replacements</button>
+    <button onclick="showPage('returnStatus')" data-i18n="returnStatus">📋 Return Status</button>
+    <button onclick="showPage('refund')" data-i18n="refund">💰 Refund Status</button>
+    <button onclick="showPage('cashback')" data-i18n="cashback">🎁 Cashback & Transactions</button>
+    <button onclick="showPage('orders')" data-i18n="orders">🛒 Orders & Payments</button>
+    <button onclick="showPage('help')" data-i18n="moreHelp">❓ More Help</button>
+
+</aside>
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+    <div class="hero">
+        <h1 data-i18n="hero">How can we help you today?</h1>
+        <p data-i18n="heroText">
+        Orders, deliveries, returns and refunds — all in one place.
+        </p>
+    </div>
+
+    <h2 class="section-title" data-i18n="searchHelp">🔎 Search Help</h2>
+
+    <input id="searchBox"
+    data-i18n-placeholder="searchPlaceholder"
+    placeholder="Track my order, check refund, return a product...">
+
+    <button class="primary" onclick="searchHelp()" data-i18n="searchButton">
+    Search Help
+    </button>
+
+    <h2 class="section-title" data-i18n="explore">📦 Explore Help Topics</h2>
+
+    <div class="cards">
+
+        <div class="card topic" onclick="showPage('track')">
+            <span class="emoji">🚚</span>
+            <span data-i18n="track">Track Your Package</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('shipping')">
+            <span class="emoji">⚡</span>
+            <span data-i18n="shipping">Shipping Speed & Charges</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('returns')">
+            <span class="emoji">↩️</span>
+            <span data-i18n="returns">Returns & Replacements</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('returnStatus')">
+            <span class="emoji">📋</span>
+            <span data-i18n="returnStatus">Return Status</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('refund')">
+            <span class="emoji">💰</span>
+            <span data-i18n="refund">Refund Status</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('cashback')">
+            <span class="emoji">🎁</span>
+            <span data-i18n="cashback">Cashback & Transactions</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('orders')">
+            <span class="emoji">🛒</span>
+            <span data-i18n="orders">Orders & Payments</span>
+        </div>
+
+        <div class="card topic" onclick="showPage('help')">
+            <span class="emoji">❓</span>
+            <span data-i18n="moreHelp">More Help</span>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:25px">
+        <h3 data-i18n="assistance">💙 Need more assistance?</h3>
+        <p data-i18n="assistanceText">
+        Ask ConsumerCare AI your consumer-related questions.
+        </p>
+    </div>
+
+</section>
+
+<!-- TRACKING -->
+
+<section class="page" id="track">
+
+    <h1 data-i18n="trackTitle">🚚 Track Your Package</h1>
+
+    <p data-i18n="trackText">Enter your demo order ID to view shipping details.</p>
+
+    <input id="trackID" placeholder="CC1001"
+    data-i18n-placeholder="orderPlaceholder">
+
+    <button class="primary" onclick="trackOrder()" data-i18n="trackButton">
+    Track Order
+    </button>
+
+    <div id="trackResult"></div>
+
+</section>
+
+<!-- SHIPPING -->
+
+<section class="page" id="shipping">
+
+    <h1 data-i18n="shippingTitle">⚡ Shipping Speed & Charges</h1>
+
+    <div class="card">
+        <h3 data-i18n="standard">🚚 Standard Delivery</h3>
+        <p data-i18n="standardDays">Estimated delivery: 3–5 business days</p>
+        <p data-i18n="standardCharge">Demo shipping charge: ₹40</p>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="express">⚡ Express Delivery</h3>
+        <p data-i18n="expressDays">Estimated delivery: 1–2 business days</p>
+        <p data-i18n="expressCharge">Demo shipping charge: ₹100</p>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="freeShipping">🎁 Free Shipping</h3>
+        <p data-i18n="freeShippingText">Demo orders above ₹999 qualify for free shipping.</p>
+    </div>
+
+    <p data-i18n="demoPolicy">These are illustrative demo policies, not actual company charges.</p>
+
+</section>
+
+<!-- RETURNS -->
+
+<section class="page" id="returns">
+
+    <h1 data-i18n="returnsTitle">↩️ Returns & Replacements</h1>
+
+    <label data-i18n="selectOrder">Select your demo order</label>
+
+    <select id="returnOrder">
+        <option value="CC1001">CC1001 - Wireless Headphones</option>
+        <option value="CC1002">CC1002 - Smart Watch</option>
+        <option value="CC1003">CC1003 - Bluetooth Speaker</option>
+    </select>
+
+    <label data-i18n="reason">Reason for Return or Replacement</label>
+
+    <select id="returnReason">
+        <option value="Defective Product" data-i18n="defective">Defective Product</option>
+        <option value="Wrong Item Received" data-i18n="wrongItem">Wrong Item Received</option>
+        <option value="Product Damaged" data-i18n="damaged">Product Damaged</option>
+        <option value="Product Not as Expected" data-i18n="unexpected">Product Not as Expected</option>
+        <option value="Other" data-i18n="other">Other</option>
+    </select>
+
+    <label data-i18n="requestType">What would you like?</label>
+
+    <select id="requestType">
+        <option value="Return & Refund" data-i18n="returnRefund">Return & Refund</option>
+        <option value="Replacement" data-i18n="replacement">Replacement</option>
+    </select>
+
+    <button class="primary" onclick="submitReturn()" data-i18n="submitRequest">
+    Submit Request
+    </button>
+
+    <div id="returnResult"></div>
+
+</section>
+
+<!-- RETURN STATUS -->
+
+<section class="page" id="returnStatus">
+
+    <h1 data-i18n="returnTitle">📋 Check Return Status</h1>
+
+    <select id="returnStatusOrder">
+        <option value="CC1001">CC1001</option>
+        <option value="CC1002">CC1002</option>
+        <option value="CC1003">CC1003</option>
+    </select>
+
+    <button class="primary" onclick="checkReturn()" data-i18n="checkReturn">
+    Check Return
+    </button>
+
+    <div id="returnStatusResult"></div>
+
+</section>
+
+<!-- REFUND -->
+
+<section class="page" id="refund">
+
+    <h1 data-i18n="refundTitle">💰 Check Refund Status</h1>
+
+    <select id="refundOrder">
+        <option value="CC1001">CC1001</option>
+        <option value="CC1002">CC1002</option>
+        <option value="CC1003">CC1003</option>
+    </select>
+
+    <button class="primary" onclick="checkRefund()" data-i18n="checkRefund">
+    Check Refund
+    </button>
+
+    <div id="refundResult"></div>
+
+    <p data-i18n="refundTiming">
+    Refund timing depends on the seller and payment method.
+    </p>
+
+</section>
+
+<!-- CASHBACK -->
+
+<section class="page" id="cashback">
+
+    <h1 data-i18n="cashbackTitle">🎁 Cashback & Transactions</h1>
+
+    <div class="card">
+        <h2 data-i18n="balance">💰 Demo Cashback Balance</h2>
+        <h1>₹150</h1>
+        <p data-i18n="rewardText">Sample reward balance for project demonstration.</p>
+    </div>
+
+    <div class="card">
+        <h3 data-i18n="transaction">💳 Demo Transaction</h3>
+        <p><span data-i18n="transactionID">Transaction ID</span>: TXN2026001</p>
+        <p><span data-i18n="amount">Amount</span>: ₹1,499</p>
+        <p><span data-i18n="status">Status</span>: <span data-i18n="successful">Successful</span></p>
+    </div>
+
+    <p data-i18n="demoTransaction">Demo transaction information only.</p>
+
+</section>
+
+<!-- ORDERS -->
+
+<section class="page" id="orders">
+
+    <h1 data-i18n="ordersTitle">🛒 Orders & Payments</h1>
+
+    <p data-i18n="orderInfo">Select an order to view sample order information.</p>
+
+    <select id="paymentOrder">
+        <option value="CC1001">CC1001</option>
+        <option value="CC1002">CC1002</option>
+        <option value="CC1003">CC1003</option>
+    </select>
+
+    <button class="primary" onclick="viewOrder()" data-i18n="viewOrder">
+    View Order
+    </button>
+
+    <div id="paymentResult"></div>
+
+    <p data-i18n="paymentInfo">
+    For real payment issues, contact the actual seller or payment provider.
+    </p>
+
+</section>
+
+<!-- MORE HELP -->
+
+<section class="page" id="help">
+
+    <h1 data-i18n="moreTitle">❓ More Help</h1>
+
+    <p data-i18n="askText">Ask ConsumerCare AI for consumer support guidance.</p>
+
+    <textarea id="question" data-i18n-placeholder="questionPlaceholder"
+    placeholder="Describe your problem here..."></textarea>
+
+    <button class="primary" onclick="askAI()" data-i18n="askAI">
+    ✨ Ask ConsumerCare AI
+    </button>
+
+    <div id="aiResult"></div>
+
+</section>
+
+</main>
+</div>
+
+<footer>
+    <span data-i18n="footer">ConsumerCare AI | Smart Support • Simple Solutions</span><br>
+    <span data-i18n="powered">Powered by Generative AI | Hackathon Demo</span>
+</footer>
+
+<script>
+
+// DEMO ORDER DATABASE
+
+const orders = {
+    "CC1001": {
+        item: "Wireless Headphones",
+        price: "₹1,499",
+        delivery: "25 December 2026",
+        shipping: "Standard Delivery",
+        status: "Shipped",
+        returnStatus: "Eligible for Return",
+        refundStatus: "Not Initiated"
+    },
+
+    "CC1002": {
+        item: "Smart Watch",
+        price: "₹2,499",
+        delivery: "26 December 2026",
+        shipping: "Express Delivery",
+        status: "Out for Delivery",
+        returnStatus: "Eligible for Return",
+        refundStatus: "Not Initiated"
+    },
+
+    "CC1003": {
+        item: "Bluetooth Speaker",
+        price: "₹999",
+        delivery: "Delivered",
+        shipping: "Standard Delivery",
+        status: "Delivered",
+        returnStatus: "Return Requested",
+        refundStatus: "Refund Processing"
+    }
+};
+
+// TRANSLATIONS
+
+const translations = {
+
+English: {
+    helpCenter:"Help Center",
+    home:"🏠 Home",
+    track:"🚚 Track Your Package",
+    shipping:"⚡ Shipping Speed & Charges",
+    returns:"↩️ Returns & Replacements",
+    returnStatus:"📋 Return Status",
+    refund:"💰 Refund Status",
+    cashback:"🎁 Cashback & Transactions",
+    orders:"🛒 Orders & Payments",
+    moreHelp:"❓ More Help",
+    hero:"How can we help you today?",
+    heroText:"Orders, deliveries, returns and refunds — all in one place.",
+    searchHelp:"🔎 Search Help",
+    searchPlaceholder:"Track my order, check refund, return a product...",
+    searchButton:"Search Help",
+    explore:"📦 Explore Help Topics",
+    assistance:"💙 Need more assistance?",
+    assistanceText:"Ask ConsumerCare AI your consumer-related questions.",
+    trackTitle:"🚚 Track Your Package",
+    trackText:"Enter your demo order ID to view shipping details.",
+    orderPlaceholder:"Enter order ID",
+    trackButton:"Track Order",
+    shippingTitle:"⚡ Shipping Speed & Charges",
+    standard:"🚚 Standard Delivery",
+    standardDays:"Estimated delivery: 3–5 business days",
+    standardCharge:"Demo shipping charge: ₹40",
+    express:"⚡ Express Delivery",
+    expressDays:"Estimated delivery: 1–2 business days",
+    expressCharge:"Demo shipping charge: ₹100",
+    freeShipping:"🎁 Free Shipping",
+    freeShippingText:"Demo orders above ₹999 qualify for free shipping.",
+    demoPolicy:"These are illustrative demo policies, not actual company charges.",
+    returnsTitle:"↩️ Returns & Replacements",
+    selectOrder:"Select your demo order",
+    reason:"Reason for Return or Replacement",
+    defective:"Defective Product",
+    wrongItem:"Wrong Item Received",
+    damaged:"Product Damaged",
+    unexpected:"Product Not as Expected",
+    other:"Other",
+    requestType:"What would you like?",
+    returnRefund:"Return & Refund",
+    replacement:"Replacement",
+    submitRequest:"Submit Request",
+    returnTitle:"📋 Check Return Status",
+    checkReturn:"Check Return",
+    refundTitle:"💰 Check Refund Status",
+    checkRefund:"Check Refund",
+    refundTiming:"Refund timing depends on the seller and payment method.",
+    cashbackTitle:"🎁 Cashback & Transactions",
+    balance:"💰 Demo Cashback Balance",
+    rewardText:"Sample reward balance for project demonstration.",
+    transaction:"💳 Demo Transaction",
+    transactionID:"Transaction ID",
+    amount:"Amount",
+    successful:"Successful",
+    demoTransaction:"Demo transaction information only.",
+    ordersTitle:"🛒 Orders & Payments",
+    orderInfo:"Select an order to view sample order information.",
+    viewOrder:"View Order",
+    paymentInfo:"For real payment issues, contact the actual seller or payment provider.",
+    moreTitle:"❓ More Help",
+    askText:"Ask ConsumerCare AI for consumer support guidance.",
+    questionPlaceholder:"Describe your problem here...",
+    askAI:"✨ Ask ConsumerCare AI",
+    enterQuestion:"Please enter your question.",
+    orderFound:"Demo order found!",
+    notFound:"Demo order not found. Try CC1001, CC1002 or CC1003.",
+    demoTracking:"This is sample tracking data for the project demo.",
+    requestSuccess:"Demo request submitted successfully!",
+    requestDemo:"This demo does not submit a real company return request.",
+    returnLabel:"Return Status",
+    refundLabel:"Refund Status",
+    item:"Product",
+    price:"Price",
+    delivery:"Delivery",
+    shippingLabel:"Shipping",
+    status:"Status",
+    orderID:"Order ID",
+    returnRequested:"Return Requested",
+    eligible:"Eligible for Return",
+    refundProcessing:"Refund Processing",
+    notInitiated:"Not Initiated",
+    shipped:"Shipped",
+    outDelivery:"Out for Delivery",
+    delivered:"Delivered",
+    demoData:"This is demo information only.",
+    footer:"ConsumerCare AI | Smart Support • Simple Solutions",
+    powered:"Powered by Generative AI | Hackathon Demo",
+    aiDemo:"The AI assistant needs a secure Gemini backend connection. This front-end demo is not connected to Gemini yet."
+},
+
+Telugu: {
+    helpCenter:"సహాయ కేంద్రం",
+    home:"🏠 హోమ్",
+    track:"🚚 మీ పార్సెల్‌ను ట్రాక్ చేయండి",
+    shipping:"⚡ డెలివరీ సమయం మరియు ఛార్జీలు",
+    returns:"↩️ రిటర్నులు మరియు మార్పులు",
+    returnStatus:"📋 రిటర్న్ స్థితి",
+    refund:"💰 రీఫండ్ స్థితి",
+    cashback:"🎁 క్యాష్‌బ్యాక్ మరియు లావాదేవీలు",
+    orders:"🛒 ఆర్డర్లు మరియు చెల్లింపులు",
+    moreHelp:"❓ మరింత సహాయం",
+    hero:"ఈరోజు మేము మీకు ఎలా సహాయపడగలము?",
+    heroText:"ఆర్డర్లు, డెలివరీలు, రిటర్నులు మరియు రీఫండ్‌లు — అన్నీ ఒకే చోట.",
+    searchHelp:"🔎 సహాయం కోసం వెతకండి",
+    searchPlaceholder:"నా ఆర్డర్‌ను ట్రాక్ చేయాలి, రీఫండ్ చూడాలి...",
+    searchButton:"సహాయం వెతకండి",
+    explore:"📦 సహాయ అంశాలను చూడండి",
+    assistance:"💙 మీకు మరింత సహాయం కావాలా?",
+    assistanceText:"మీ వినియోగదారుల సమస్యల గురించి ConsumerCare AIని అడగండి.",
+    trackTitle:"🚚 మీ పార్సెల్‌ను ట్రాక్ చేయండి",
+    trackText:"డెలివరీ వివరాలను చూడటానికి మీ డెమో ఆర్డర్ ID నమోదు చేయండి.",
+    orderPlaceholder:"ఆర్డర్ ID నమోదు చేయండి",
+    trackButton:"ఆర్డర్‌ను ట్రాక్ చేయండి",
+    shippingTitle:"⚡ డెలివరీ సమయం మరియు ఛార్జీలు",
+    standard:"🚚 సాధారణ డెలివరీ",
+    standardDays:"అంచనా డెలివరీ సమయం: 3–5 పని దినాలు",
+    standardCharge:"డెమో డెలివరీ ఛార్జీ: ₹40",
+    express:"⚡ ఎక్స్‌ప్రెస్ డెలివరీ",
+    expressDays:"అంచనా డెలివరీ సమయం: 1–2 పని దినాలు",
+    expressCharge:"డెమో డెలివరీ ఛార్జీ: ₹100",
+    freeShipping:"🎁 ఉచిత డెలివరీ",
+    freeShippingText:"₹999 కంటే ఎక్కువ డెమో ఆర్డర్లకు ఉచిత డెలివరీ.",
+    demoPolicy:"ఇవి డెమో విధానాలు మాత్రమే, నిజమైన కంపెనీ ఛార్జీలు కావు.",
+    returnsTitle:"↩️ రిటర్నులు మరియు మార్పులు",
+    selectOrder:"మీ డెమో ఆర్డర్‌ను ఎంచుకోండి",
+    reason:"రిటర్న్ లేదా మార్పుకు కారణం",
+    defective:"లోపం ఉన్న ఉత్పత్తి",
+    wrongItem:"తప్పు వస్తువు వచ్చింది",
+    damaged:"ఉత్పత్తి దెబ్బతింది",
+    unexpected:"ఉత్పత్తి ఆశించిన విధంగా లేదు",
+    other:"ఇతర కారణం",
+    requestType:"మీకు ఏమి కావాలి?",
+    returnRefund:"రిటర్న్ మరియు రీఫండ్",
+    replacement:"మార్పు",
+    submitRequest:"అభ్యర్థన పంపండి",
+    returnTitle:"📋 రిటర్న్ స్థితిని చూడండి",
+    checkReturn:"రిటర్న్‌ను తనిఖీ చేయండి",
+    refundTitle:"💰 రీఫండ్ స్థితిని చూడండి",
+    checkRefund:"రీఫండ్‌ను తనిఖీ చేయండి",
+    refundTiming:"రీఫండ్ సమయం విక్రేత మరియు చెల్లింపు విధానంపై ఆధారపడి ఉంటుంది.",
+    cashbackTitle:"🎁 క్యాష్‌బ్యాక్ మరియు లావాదేవీలు",
+    balance:"💰 డెమో క్యాష్‌బ్యాక్ బ్యాలెన్స్",
+    rewardText:"ప్రాజెక్ట్ ప్రదర్శన కోసం నమూనా రివార్డ్ బ్యాలెన్స్.",
+    transaction:"💳 డెమో లావాదేవీ",
+    transactionID:"లావాదేవీ ID",
+    amount:"మొత్తం",
+    successful:"విజయవంతం",
+    demoTransaction:"డెమో లావాదేవీ సమాచారం మాత్రమే.",
+    ordersTitle:"🛒 ఆర్డర్లు మరియు చెల్లింపులు",
+    orderInfo:"ఆర్డర్ వివరాలను చూడటానికి ఒక ఆర్డర్‌ను ఎంచుకోండి.",
+    viewOrder:"ఆర్డర్‌ను చూడండి",
+    paymentInfo:"నిజమైన చెల్లింపు సమస్యల కోసం విక్రేత లేదా చెల్లింపు సంస్థను సంప్రదించండి.",
+    moreTitle:"❓ మరింత సహాయం",
+    askText:"వినియోగదారుల సమస్యల పరిష్కారం కోసం ConsumerCare AIని అడగండి.",
+    questionPlaceholder:"మీ సమస్యను ఇక్కడ వివరించండి...",
+    askAI:"✨ ConsumerCare AIని అడగండి",
+    enterQuestion:"దయచేసి మీ ప్రశ్నను నమోదు చేయండి.",
+    orderFound:"డెమో ఆర్డర్ కనుగొనబడింది!",
+    notFound:"ఆర్డర్ కనుగొనబడలేదు. CC1001, CC1002 లేదా CC1003 ప్రయత్నించండి.",
+    demoTracking:"ఇది ప్రాజెక్ట్ డెమో కోసం నమూనా ట్రాకింగ్ సమాచారం.",
+    requestSuccess:"డెమో అభ్యర్థన విజయవంతంగా పంపబడింది!",
+    requestDemo:"ఈ డెమో నిజమైన కంపెనీకి అభ్యర్థన పంపదు.",
+    returnLabel:"రిటర్న్ స్థితి",
+    refundLabel:"రీఫండ్ స్థితి",
+    item:"ఉత్పత్తి",
+    price:"ధర",
+    delivery:"డెలివరీ",
+    shippingLabel:"రవాణా",
+    status:"స్థితి",
+    orderID:"ఆర్డర్ ID",
+    returnRequested:"రిటర్న్ అభ్యర్థించబడింది",
+    eligible:"రిటర్న్‌కు అర్హత ఉంది",
+    refundProcessing:"రీఫండ్ ప్రక్రియలో ఉంది",
+    notInitiated:"ప్రారంభించబడలేదు",
+    shipped:"రవాణా చేయబడింది",
+    outDelivery:"డెలివరీకి బయలుదేరింది",
+    delivered:"డెలివరీ చేయబడింది",
+    demoData:"ఇది డెమో సమాచారం మాత్రమే.",
+    footer:"ConsumerCare AI | స్మార్ట్ సహాయం • సులభమైన పరిష్కారాలు",
+    powered:"Generative AI ద్వారా రూపొందించబడింది | హ్యాకథాన్ డెమో",
+    aiDemo:"AI సహాయకుడి కోసం సురక్షితమైన Gemini బ్యాకెండ్ కనెక్షన్ అవసరం. ఈ డెమో వెర్షన్ ప్రస్తుతం Geminiకి కనెక్ట్ కాలేదు."
+},
+
+Hindi: {
+    helpCenter:"सहायता केंद्र",
+    home:"🏠 होम",
+    track:"🚚 अपना पैकेज ट्रैक करें",
+    shipping:"⚡ डिलीवरी समय और शुल्क",
+    returns:"↩️ वापसी और प्रतिस्थापन",
+    returnStatus:"📋 वापसी की स्थिति",
+    refund:"💰 रिफंड की स्थिति",
+    cashback:"🎁 कैशबैक और लेन-देन",
+    orders:"🛒 ऑर्डर और भुगतान",
+    moreHelp:"❓ अधिक सहायता",
+    hero:"आज हम आपकी कैसे मदद कर सकते हैं?",
+    heroText:"ऑर्डर, डिलीवरी, वापसी और रिफंड — सब एक जगह।",
+    searchHelp:"🔎 सहायता खोजें",
+    searchPlaceholder:"मेरा ऑर्डर ट्रैक करें, रिफंड देखें...",
+    searchButton:"सहायता खोजें",
+    explore:"📦 सहायता विषय देखें",
+    assistance:"💙 क्या आपको और सहायता चाहिए?",
+    assistanceText:"अपने उपभोक्ता संबंधी प्रश्न ConsumerCare AI से पूछें।",
+    trackTitle:"🚚 अपना पैकेज ट्रैक करें",
+    trackText:"डिलीवरी जानकारी देखने के लिए अपना डेमो ऑर्डर ID दर्ज करें।",
+    orderPlaceholder:"ऑर्डर ID दर्ज करें",
+    trackButton:"ऑर्डर ट्रैक करें",
+    shippingTitle:"⚡ डिलीवरी समय और शुल्क",
+    standard:"🚚 सामान्य डिलीवरी",
+    standardDays:"अनुमानित डिलीवरी: 3–5 कार्य दिवस",
+    standardCharge:"डेमो डिलीवरी शुल्क: ₹40",
+    express:"⚡ एक्सप्रेस डिलीवरी",
+    expressDays:"अनुमानित डिलीवरी: 1–2 कार्य दिवस",
+    expressCharge:"डेमो डिलीवरी शुल्क: ₹100",
+    freeShipping:"🎁 मुफ्त डिलीवरी",
+    freeShippingText:"₹999 से अधिक के डेमो ऑर्डर पर मुफ्त डिलीवरी।",
+    demoPolicy:"ये केवल डेमो नीतियां हैं, वास्तविक कंपनी शुल्क नहीं।",
+    returnsTitle:"↩️ वापसी और प्रतिस्थापन",
+    selectOrder:"अपना डेमो ऑर्डर चुनें",
+    reason:"वापसी या प्रतिस्थापन का कारण",
+    defective:"खराब उत्पाद",
+    wrongItem:"गलत वस्तु प्राप्त हुई",
+    damaged:"उत्पाद क्षतिग्रस्त है",
+    unexpected:"उत्पाद उम्मीद के अनुसार नहीं है",
+    other:"अन्य",
+    requestType:"आप क्या चाहते हैं?",
+    returnRefund:"वापसी और रिफंड",
+    replacement:"प्रतिस्थापन",
+    submitRequest:"अनुरोध भेजें",
+    returnTitle:"📋 वापसी की स्थिति देखें",
+    checkReturn:"वापसी जांचें",
+    refundTitle:"💰 रिफंड की स्थिति देखें",
+    checkRefund:"रिफंड जांचें",
+    refundTiming:"रिफंड का समय विक्रेता और भुगतान विधि पर निर्भर करता है।",
+    cashbackTitle:"🎁 कैशबैक और लेन-देन",
+    balance:"💰 डेमो कैशबैक बैलेंस",
+    rewardText:"प्रोजेक्ट डेमो के लिए नमूना रिवॉर्ड बैलेंस।",
+    transaction:"💳 डेमो लेन-देन",
+    transactionID:"लेन-देन ID",
+    amount:"राशि",
+    successful:"सफल",
+    demoTransaction:"केवल डेमो लेन-देन जानकारी।",
+    ordersTitle:"🛒 ऑर्डर और भुगतान",
+    orderInfo:"ऑर्डर की जानकारी देखने के लिए ऑर्डर चुनें।",
+    viewOrder:"ऑर्डर देखें",
+    paymentInfo:"वास्तविक भुगतान समस्या के लिए विक्रेता या भुगतान प्रदाता से संपर्क करें।",
+    moreTitle:"❓ अधिक सहायता",
+    askText:"उपभोक्ता सहायता के लिए ConsumerCare AI से पूछें।",
+    questionPlaceholder:"यहां अपनी समस्या बताएं...",
+    askAI:"✨ ConsumerCare AI से पूछें",
+    enterQuestion:"कृपया अपना प्रश्न दर्ज करें।",
+    orderFound:"डेमो ऑर्डर मिल गया!",
+    notFound:"ऑर्डर नहीं मिला। CC1001, CC1002 या CC1003 आज़माएं।",
+    demoTracking:"यह प्रोजेक्ट डेमो के लिए नमूना ट्रैकिंग जानकारी है।",
+    requestSuccess:"डेमो अनुरोध सफलतापूर्वक भेजा गया!",
+    requestDemo:"यह डेमो वास्तविक कंपनी में अनुरोध नहीं भेजता।",
+    returnLabel:"वापसी की स्थिति",
+    refundLabel:"रिफंड की स्थिति",
+    item:"उत्पाद",
+    price:"कीमत",
+    delivery:"डिलीवरी",
+    shippingLabel:"शिपिंग",
+    status:"स्थिति",
+    orderID:"ऑर्डर ID",
+    returnRequested:"वापसी का अनुरोध किया गया",
+    eligible:"वापसी के लिए पात्र",
+    refundProcessing:"रिफंड प्रक्रिया में है",
+    notInitiated:"शुरू नहीं किया गया",
+    shipped:"भेज दिया गया",
+    outDelivery:"डिलीवरी के लिए निकला",
+    delivered:"डिलीवर हो गया",
+    demoData:"यह केवल डेमो जानकारी है।",
+    footer:"ConsumerCare AI | स्मार्ट सहायता • आसान समाधान",
+    powered:"Generative AI द्वारा संचालित | हैकathon डेमो",
+    aiDemo:"AI सहायक के लिए सुरक्षित Gemini बैकएंड कनेक्शन आवश्यक है। यह डेमो अभी Gemini से जुड़ा नहीं है।"
+}
+
+};
+
+// LANGUAGE CHANGE
+
+function changeLanguage() {
+
+    const language = document.getElementById("language").value;
+    const words = translations[language];
+
+    document.documentElement.lang =
+        language === "Telugu" ? "te" :
+        language === "Hindi" ? "hi" : "en";
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n");
+
+        if(words[key]) {
+            element.innerText = words[key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        if(words[key]) {
+            element.placeholder = words[key];
+        }
+
+    });
+
+}
+
+// NAVIGATION
+
+function showPage(pageID) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageID).classList.add("active");
+
+}
+
+// TRANSLATE ORDER STATUS
+
+function translateStatus(value, words) {
+
+    const map = {
+        "Shipped": words.shipped,
+        "Out for Delivery": words.outDelivery,
+        "Delivered": words.delivered,
+        "Eligible for Return": words.eligible,
+        "Return Requested": words.returnRequested,
+        "Refund Processing": words.refundProcessing,
+        "Not Initiated": words.notInitiated,
+        "Standard Delivery": words.standard,
+        "Express Delivery": words.express
+    };
+
+    return map[value] || value;
+}
+
+// TRACK ORDER
+
+function trackOrder() {
+
+    const id = document.getElementById("trackID").value.toUpperCase();
+    const result = document.getElementById("trackResult");
+    const words = translations[document.getElementById("language").value];
+
+    if(orders[id]) {
+
+        const order = orders[id];
+
+        result.innerHTML = `
+        <div class="result">
+        <h3>📦 ${order.item}</h3>
+        ${words.orderID}: ${id}<br>
+        ${words.item}: ${order.item}<br>
+        ${words.price}: ${order.price}<br>
+        ${words.shippingLabel}: ${translateStatus(order.shipping,words)}<br>
+        ${words.status}: ${translateStatus(order.status,words)}<br>
+        ${words.delivery}: ${order.delivery}<br><br>
+        ${words.demoTracking}
+        </div>`;
+
+    } else {
+
+        result.innerHTML = `
+        <div class="result">${words.notFound}</div>`;
+
+    }
+
+}
+
+// SUBMIT RETURN
+
+function submitReturn() {
+
+    const id = document.getElementById("returnOrder").value;
+    const reason = document.getElementById("returnReason").value;
+    const type = document.getElementById("requestType").value;
+    const words = translations[document.getElementById("language").value];
+
+    document.getElementById("returnResult").innerHTML = `
+    <div class="result">
+    <h3>✅ ${words.requestSuccess}</h3>
+    ${words.orderID}: ${id}<br>
+    ${words.requestType}: ${type}<br>
+    ${words.reason}: ${reason}<br>
+    ${words.requestDemo}
+    </div>`;
+
+}
+
+// CHECK RETURN
+
+function checkReturn() {
+
+    const id = document.getElementById("returnStatusOrder").value;
+    const words = translations[document.getElementById("language").value];
+
+    document.getElementById("returnStatusResult").innerHTML = `
+    <div class="result">
+    ${words.returnLabel}: ${translateStatus(orders[id].returnStatus,words)}
+    </div>`;
+
+}
+
+// CHECK REFUND
+
+function checkRefund() {
+
+    const id = document.getElementById("refundOrder").value;
+    const words = translations[document.getElementById("language").value];
+
+    document.getElementById("refundResult").innerHTML = `
+    <div class="result">
+    ${words.refundLabel}: ${translateStatus(orders[id].refundStatus,words)}
+    </div>`;
+
+}
+
+// VIEW ORDER
+
+function viewOrder() {
+
+    const id = document.getElementById("paymentOrder").value;
+    const order = orders[id];
+    const words = translations[document.getElementById("language").value];
+
+    document.getElementById("paymentResult").innerHTML = `
+    <div class="result">
+    ${words.orderID}: ${id}<br>
+    ${words.item}: ${order.item}<br>
+    ${words.price}: ${order.price}<br>
+    ${words.status}: ${translateStatus(order.status,words)}
+    </div>`;
+
+}
+
+// SEARCH HELP
+
+function searchHelp() {
+
+    const question = document.getElementById("searchBox").value.toLowerCase();
+
+    if(question.includes("track") || question.includes("delivery")) {
+        showPage("track");
+    } else if(question.includes("refund")) {
+        showPage("refund");
+    } else if(question.includes("return")) {
+        showPage("returns");
+    } else {
+        showPage("help");
+        document.getElementById("question").value = question;
+    }
+
+}
+
+// AI CHATBOT DEMO
+
+
+async function askAI() {
+    const question = document.getElementById("question").value;
+    const language = document.getElementById("language").value;
+    const result = document.getElementById("aiResult");
+
+    if (!question.trim()) {
+        result.innerHTML = `
+        <div class="result">Please enter your question.</div>`;
+        return;
+    }
+
+    result.innerHTML = `
+    <div class="result">🤖 ConsumerCare AI is thinking...</div>`;
+
+    try {
+        const response = await fetch("http://localhost:3000/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question,
+                language: language
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI request failed");
+        }
+
+        result.innerHTML = `
+        <div class="result">
+            <h3>💙 ConsumerCare AI</h3>
+            <p style="white-space: pre-wrap;"></p>
+        </div>`;
+
+        result.querySelector("p").textContent = data.answer;
+
+    } catch (error) {
+        result.innerHTML = `
+        <div class="result">
+            ❌ Unable to connect to AI. Please check that your backend is running.
+        </div>`;
+        console.error(error);
+    }
+}
+
+
+</script>
+
+</body>
+</html>
+
+          
